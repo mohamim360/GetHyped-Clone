@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #faf4ec;
+  --color-cream-dark: #ece7df;
+  --color-hype: #fcb8fa;
+  --color-ink: #14120f;
+  --color-ink-muted: rgba(20, 18, 15, 0.58);
+  --color-orange: #f06a2f;
+  --color-blue-card: #2196f3;
+  --color-green-card: #3dc696;
+  --font-display: 'Inter Tight', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 24px 80px rgba(20, 18, 15, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    position: relative;
+  }
+  ::selection {
+    background: var(--color-hype);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ─── Hide scrollbar utility ─── */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Mobile Menu ─── */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100dvh;
+  background-color: #faf4ec;
+  z-index: 55;
+}
+
+/* ─── Marquee ─── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── Hamburger Lines ─── */
+.hamburger-line {
+  transform-origin: center;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+/* ─── Hero Card Float ─── */
+@keyframes hero-card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hero-card-float {
+  animation: hero-card-float 5.2s ease-in-out infinite;
+}
+.hero-card-float:nth-child(2) { animation-delay: 0.7s; }
+.hero-card-float:nth-child(3) { animation-delay: 1.4s; }
+.hero-card-float:nth-child(4) { animation-delay: 2.1s; }
+
+/* ─── Rotating Badge ─── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+/* ─── CTA Panel ─── */
+.cta-panel::before {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: -82px;
+  height: 130px;
+  background: #ece7df;
+  transform: rotate(-2.5deg);
+  transform-origin: left bottom;
+}
+
+/* ─── Service Card Hover ─── */
+.service-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(20, 18, 15, 0.12);
+}
+
+/* ─── Work Card ─── */
+.work-card {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-card:hover {
+  transform: scale(1.02);
+}
+.work-card .work-card-overlay {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.work-card:hover .work-card-overlay {
+  opacity: 1;
+}
+
+/* ─── Button Hover Effects ─── */
+.btn-hover {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              background-color 0.3s ease;
+}
+.btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(20, 18, 15, 0.12);
+}
+.btn-hover:active {
+  transform: translateY(0);
+}
+
+/* ─── Link underline animation ─── */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* ─── Scroll Reveal ─── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Brand card ─── */
+.brand-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+.brand-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(20, 18, 15, 0.25);
+}
